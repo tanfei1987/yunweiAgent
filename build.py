@@ -454,7 +454,10 @@ def main():
     
     print_header()
     
-    project_path = input("请输入后端项目路径: ").strip().strip('"')
+    if len(sys.argv) > 1:
+        project_path = sys.argv[1].strip().strip('"')
+    else:
+        project_path = input("请输入后端项目路径: ").strip().strip('"')
     
     if not project_path:
         log("[错误] 项目路径不能为空")

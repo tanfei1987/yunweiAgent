@@ -17,8 +17,11 @@ if %errorlevel% neq 0 (
     echo.
 )
 
+:: 提示输入项目路径
+set /p PROJECT_PATH=请输入后端项目路径: 
+
 :: 运行构建脚本
-python build.py
+python build.py "%PROJECT_PATH%"
 
 :: 保持窗口打开
 echo.
