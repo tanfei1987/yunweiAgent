@@ -1,5 +1,6 @@
 @echo off
 chcp 65001 >nul
+title 运维Agent - 智能构建打包工具
 echo ================================================
 echo 运维Agent - 智能构建打包工具
 echo ================================================
@@ -13,7 +14,14 @@ if %errorlevel% neq 0 (
     start /wait "" "%temp%\python-installer.exe" /quiet InstallAllUsers=1 PrependPath=1
     del "%temp%\python-installer.exe"
     echo [OK] Python 安装完成
+    echo.
 )
 
+:: 运行构建脚本
 python build.py
-pause
+
+:: 保持窗口打开
+echo.
+echo ================================================
+echo 按任意键退出...
+pause >nul
