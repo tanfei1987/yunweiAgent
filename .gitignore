@@ -1,0 +1,17 @@
+# 忽略日志文件
+*.log
+
+# 忽略临时文件
+*.tmp
+*.temp
+
+# 忽略构建产物
+target/
+dist/
+build/
+__pycache__/
+*.pyc
+*.pyo
+
+# 忽略API密钥文件
+key.properties

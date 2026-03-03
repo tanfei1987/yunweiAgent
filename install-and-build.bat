@@ -1,0 +1,19 @@
+@echo off
+chcp 65001 >nul
+echo ================================================
+echo 运维Agent - 智能构建打包工具
+echo ================================================
+echo.
+
+:: 检查Python
+where python >nul 2>&1
+if %errorlevel% neq 0 (
+    echo [INFO] 正在安装 Python...
+    powershell -Command "Invoke-WebRequest -Uri 'https://www.python.org/ftp/python/3.12.0/python-3.12.0-amd64.exe' -OutFile '%temp%\python-installer.exe'"
+    start /wait "" "%temp%\python-installer.exe" /quiet InstallAllUsers=1 PrependPath=1
+    del "%temp%\python-installer.exe"
+    echo [OK] Python 安装完成
+)
+
+python build.py
+pause
